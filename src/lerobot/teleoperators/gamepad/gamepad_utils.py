@@ -347,7 +347,10 @@ class GamepadControllerHID(InputController):
         devices = hid.enumerate()
         for device in devices:
             device_name = device["product_string"]
-            if any(controller in device_name for controller in ["Logitech", "Xbox", "PS4", "PS5", "NSW", "Nintendo", "Switch"]):
+            if any(
+                controller in device_name
+                for controller in ["Logitech", "Xbox", "PS4", "PS5", "NSW", "Nintendo", "Switch"]
+            ):
                 return device
 
         logging.error(
@@ -415,34 +418,33 @@ class GamepadControllerHID(InputController):
             # Interpret gamepad data - this will vary by controller model
             # These offsets are for the Logitech RumblePad 2
             if data and len(data) >= 8:
-
                 # configuration controller setup
-                self.delta['shoulder_pan'] = (data[3] - 128) / 128.0
-                self.delta['shoulder_lift'] = (data[4] - 128) / 128.0
-                self.delta['elbow_flex'] = (data[5] - 128) / 128.0
-                self.delta['wrist_flex'] = (data[6] - 128) / 128.0
+                self.delta["shoulder_pan"] = (data[3] - 128) / 128.0
+                self.delta["shoulder_lift"] = (data[4] - 128) / 128.0
+                self.delta["elbow_flex"] = (data[5] - 128) / 128.0
+                self.delta["wrist_flex"] = (data[6] - 128) / 128.0
                 # data[0] is controlled by L, R, ZL, ZR buttons
                 # L: 16, R: 32, ZL: 64, ZR: 128, otherwise zero
-                self.delta['wrist_roll'] = 0.0
-                self.delta['gripper'] = 0.0
+                self.delta["wrist_roll"] = 0.0
+                self.delta["gripper"] = 0.0
                 if data[0] == 16:
-                    self.delta['wrist_roll'] = -1.0
+                    self.delta["wrist_roll"] = -1.0
                 elif data[0] == 32:
-                    self.delta['wrist_roll'] = 1.0
+                    self.delta["wrist_roll"] = 1.0
                 elif data[0] == 64:
-                    self.delta['gripper'] = -1.0
+                    self.delta["gripper"] = -1.0
                 elif data[0] == 128:
-                    self.delta['gripper'] = 1.0
+                    self.delta["gripper"] = 1.0
                 # self.delta['wrist_roll'] = data[7] # (data[7] - 128) / 128.0
 
-                self.data_original['0'] = data[0]
-                self.data_original['1'] = data[1]
-                self.data_original['2'] = data[2]
-                self.data_original['3'] = data[3]
-                self.data_original['4'] = data[4]
-                self.data_original['5'] = data[5]
-                self.data_original['6'] = data[6]
-                self.data_original['7'] = data[7]
+                self.data_original["0"] = data[0]
+                self.data_original["1"] = data[1]
+                self.data_original["2"] = data[2]
+                self.data_original["3"] = data[3]
+                self.data_original["4"] = data[4]
+                self.data_original["5"] = data[5]
+                self.data_original["6"] = data[6]
+                self.data_original["7"] = data[7]
 
                 # apply deadzone and clip
                 for key in self.delta:
@@ -498,11 +500,11 @@ class GamepadControllerHID(InputController):
         delta_z = -self.right_y * self.z_step_size  # Up/down
 
         return delta_x, delta_y, delta_z
-    
+
     def get_delta_configuration(self):
         """Get the current movement deltas from gamepad state for configuration."""
         return self.delta
-    
+
     def get_teleop_original(self):
         """Get the original data from the gamepad."""
         return self.data_original

@@ -1,10 +1,11 @@
-from teleop import Teleop
 import threading
-
 import time
+
+from teleop import Teleop
 
 count = 0
 received = threading.Event()
+
 
 def on_data(pose, message):
     global count
@@ -12,6 +13,7 @@ def on_data(pose, message):
     print(f"[{count}] Got pose! Shape: {pose.shape}", flush=True)
     print(f"    Message: {message}", flush=True)
     received.set()
+
 
 t = Teleop()
 t.subscribe(on_data)

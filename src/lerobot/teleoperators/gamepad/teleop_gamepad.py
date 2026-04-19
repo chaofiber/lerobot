@@ -105,13 +105,12 @@ class GamepadTeleop(Teleoperator):
 
         delta = self.gamepad.get_delta_configuration()
         action_dict = {
-            "shoulder_pan": delta['shoulder_pan'],
-            "shoulder_lift": delta['shoulder_lift'],
-            "elbow_flex": delta['elbow_flex'],
-            "wrist_flex": delta['wrist_flex'],
-            "wrist_roll": delta['wrist_roll'],
-            "gripper": delta['gripper'],
-
+            "shoulder_pan": delta["shoulder_pan"],
+            "shoulder_lift": delta["shoulder_lift"],
+            "elbow_flex": delta["elbow_flex"],
+            "wrist_flex": delta["wrist_flex"],
+            "wrist_roll": delta["wrist_roll"],
+            "gripper": delta["gripper"],
         }
 
         # Default gripper action is to stay

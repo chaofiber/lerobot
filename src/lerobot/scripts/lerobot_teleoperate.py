@@ -153,7 +153,6 @@ def teleop_loop(
     """
 
     display_len = max(len(key) for key in robot.action_features)
-    start = time.perf_counter()
     ite = 0
 
     while True:
@@ -179,14 +178,13 @@ def teleop_loop(
         # # Process action for robot through pipeline
         # robot_action_to_send = robot_action_processor((teleop_action, obs))
 
-        gripper_value = 5.0 if ite % 200 < 100 else 1.0
         teleop_action = {
-            'shoulder_pan.pos': obs['shoulder_pan.pos'] + 3 * raw_action['shoulder_pan'],
-            'shoulder_lift.pos': obs['shoulder_lift.pos'] + 3 * raw_action['shoulder_lift'],
-            'elbow_flex.pos': obs['elbow_flex.pos'] + 5 * raw_action['elbow_flex'],
-            'wrist_flex.pos': obs['wrist_flex.pos'] + 5 * raw_action['wrist_flex'],
-            'wrist_roll.pos': obs['wrist_roll.pos'] + raw_action['wrist_roll'],
-            'gripper.pos': obs['gripper.pos'] + raw_action['gripper'],
+            "shoulder_pan.pos": obs["shoulder_pan.pos"] + 3 * raw_action["shoulder_pan"],
+            "shoulder_lift.pos": obs["shoulder_lift.pos"] + 3 * raw_action["shoulder_lift"],
+            "elbow_flex.pos": obs["elbow_flex.pos"] + 5 * raw_action["elbow_flex"],
+            "wrist_flex.pos": obs["wrist_flex.pos"] + 5 * raw_action["wrist_flex"],
+            "wrist_roll.pos": obs["wrist_roll.pos"] + raw_action["wrist_roll"],
+            "gripper.pos": obs["gripper.pos"] + raw_action["gripper"],
         }
         robot_action_to_send = teleop_action
         # Send processed action to robot
